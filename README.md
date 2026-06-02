@@ -1,16 +1,40 @@
-# React + Vite
+# SCP CRUD App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite application for browsing and managing SCP records stored in Supabase.
 
-Currently, two official plugins are available:
+## Local setup
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Install dependencies:
 
-## React Compiler
+	npm install
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Create your environment file from [.env.example](.env.example):
 
-## Expanding the ESLint configuration
+	cp .env.example .env
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+3. Set your Supabase anon key in `.env`:
+
+	VITE_SUPABASE_KEY=your_actual_anon_key
+
+4. Start the app:
+
+	npm run dev
+
+## Production build
+
+Run:
+
+npm run build
+
+The compiled output is generated in `dist/`.
+
+## Deployment notes
+
+- This app uses `BrowserRouter`, so route fallback is required for deep links.
+- [vercel.json](vercel.json) provides SPA rewrites for Vercel.
+- [public/_redirects](public/_redirects) provides SPA fallback for Netlify.
+- Favicon is served from [public/scplogo.jpg](public/scplogo.jpg).
+
+## Required environment variables
+
+- `VITE_SUPABASE_KEY`: Supabase anon/public key used by [src/supabase.js](src/supabase.js).
