@@ -5,19 +5,7 @@ import scpLogo from "./scplogo.jpg";
 
 export default function Navmenu() {
 
-    const [item, setItem] = useState([]);
-    
-    useEffect(() => {
-        const fetchItems = async () => {
-            const {data, error} = await supabase.from("SCP").select("*");
-            if (error) {
-                console.error("Error fetching items:", error);
-            } else {
-                setItem(data || []);
-            }
-        };
-        fetchItems();
-    }, []);
+
     
     return (
         <nav className="home_navbar">
